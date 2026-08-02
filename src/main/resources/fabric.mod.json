@@ -7,18 +7,14 @@
   "authors": [],
   "contact": {},
   "license": "GPL-3.0",
-  "icon": "assets/farlandstest/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": [
-      "dev.solcraft.farlandstest.FarLandsTest"
-    ]
   },
   "mixins": [
     "farlandstest.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=${loader_version}",
-    "minecraft": "26.3-alpha.6"
+    "minecraft": ">=26.3-alpha.6"
   }
 }

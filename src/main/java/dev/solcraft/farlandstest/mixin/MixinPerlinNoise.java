@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class MixinPerlinNoise {
 
     @Inject(method = "wrap", at = @At(value = "RETURN", target = "Ljava/lang/Math;floor(D)D"), cancellable = true)
-    private static void wrap(double value, CallbackInfoReturnable<Double> cir) {
-        cir.setReturnValue(value);
+    private static void wrap(double x, CallbackInfoReturnable<Double> cir) {
+        cir.setReturnValue(x);
     }
 }
