@@ -1,16 +1,15 @@
 package dev.solcraft.farlandstest.mixin;
 
-import net.minecraft.world.level.levelgen.synth.GradientNoise;
+import net.minecraft.world.level.levelgen.synth.PerlinNoise;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(GradientNoise.class)
+@Mixin(PerlinNoise.class)
 public class MixinPerlinNoise {
-
     @Inject(method = "wrap", at = @At(value = "RETURN", target = "Ljava/lang/Math;floor(D)D"), cancellable = true)
-    private static void wrap(double x, CallbackInfoReturnable<Double> cir) {
-        cir.setReturnValue(x);
+    private static void wrap(double d, CallbackInfoReturnable<Double> cir) {
+        cir.setReturnValue(d);
     }
 }
